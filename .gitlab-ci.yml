@@ -13,21 +13,29 @@ build_job:
     paths:
       - build/
     expire_in: 1 week
+  tags:
+    - dev
 
 test_job:
   stage: test
   script:
     - echo "Running Tests"
+  tags:
+    - dev
 
 deploy_job:
   stage: deploy
   script:
     - echo "Deplying to production"
+  tags:
+    - dev
 
 test_job_with_var:
  stage: test
  script: 
    - echo " Printing from $DEPLOY_ENV with $API_KEY" >> build/log.txt
    - cat "./build/log.txt"
+ tags:
+   - dev
 
 
