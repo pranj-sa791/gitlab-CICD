@@ -31,7 +31,7 @@ test_job_with_var:
  artifacts:
    paths:
      - build/
-  expire_on: 1 week
+   expire_on: 1 week
 
 
 
