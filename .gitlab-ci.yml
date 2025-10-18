@@ -3,3 +3,17 @@ stages:
   - test
   - deploy
 
+build_job:
+  stage: build
+  script:
+    - echo "Building project $CI_PROJECT_NAME"
+
+test_job:
+  stage: test
+  script:
+    - echo "Running Tests"
+
+deploy_job:
+  stage: deploy
+  script:
+    - echo "Deplying to production"
