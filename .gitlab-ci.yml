@@ -28,11 +28,6 @@ test_job_with_var:
  stage: test
  script: 
    - echo " Printing from $DEPLOY_ENV with $API_KEY" >> build/log.txt
- artifacts:
-   paths:
-     - build/
-   expire_on: 1 week
-
-
+   - cat "./build/log.txt"
 
 
