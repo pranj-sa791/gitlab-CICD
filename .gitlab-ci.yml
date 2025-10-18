@@ -7,6 +7,12 @@ build_job:
   stage: build
   script:
     - echo "Building project $CI_PROJECT_NAME"
+    - mkdir -p build
+    - echo "Complied files" > build/log.txt
+  artifacts:
+    paths:
+      - build/
+    expire_in: 1 week
 
 test_job:
   stage: test
@@ -21,6 +27,12 @@ deploy_job:
 test_job_with_var:
  stage: test
  script: 
-   - echo " Printing from $DEPLOY_ENV with $API_KEY"
+   - echo " Printing from $DEPLOY_ENV with $API_KEY" >> build/log.txt
+ artifacts:
+   paths:
+     - build/
+  expire_on: 1 week
+
+
 
 
