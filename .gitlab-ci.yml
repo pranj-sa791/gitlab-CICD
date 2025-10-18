@@ -17,3 +17,10 @@ deploy_job:
   stage: deploy
   script:
     - echo "Deplying to production"
+
+test_job_with_var:
+ stage: test
+ script: 
+   - echo " Printing from $DEPLOY_ENV with $API_KEY"
+
+
